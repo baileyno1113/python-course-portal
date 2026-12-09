@@ -1,0 +1,9 @@
+station,rssi_dbm,packets_sent,packets_received
+A,-92,50,45
+A,-88,150,145
+B,-82,20,10
+B,-86,80,80
+B,nan,50,50
+,-70,10,10
+C,-80,0,0
+C,-75,10,11
