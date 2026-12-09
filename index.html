@@ -2,7 +2,76 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高级程序设计结课作业</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eaf1f5;color:#15313e;font:16px/1.7 system-ui,sans-serif}header{background:#103441;color:#fff;padding:48px 24px}header div,main{max-width:1080px;margin:auto}header p{color:#a6e9d4}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.2;margin:0}main{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}section{background:white;border:1px solid #d0e0e7;border-radius:16px;padding:24px}h2{margin:0 0 12px}a{color:#006958}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}button{cursor:pointer;border:1px solid #89a7b2;background:white;color:#15313e;font:inherit;padding:5px 10px;border-radius:7px}button[aria-pressed=true]{background:#006958;color:white;border-color:#006958}pre{color:#e2ffee;background:#112934;padding:18px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.6}summary{cursor:pointer;color:#006958}#brief{margin-top:14px}#brief h3,#brief h4{margin:18px 0 6px}#brief li{margin:.5em 0}table{width:100%;border-collapse:collapse;font-size:.94rem}caption{text-align:left;padding:.4rem 0;font-weight:600}th,td{border:1px solid #c6d9df;padding:.5rem;text-align:left;vertical-align:top}thead,tfoot{background:#eaf1f5}th[scope=row]{min-width:5em}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #167ddb;outline-offset:3px}@media(max-width:780px){main{grid-template-columns:1fr}}
+:root {
+  color-scheme: dark;
+  --page: #080d17;
+  --panel: #0f192b;
+  --raised: #152643;
+  --border: #344767;
+  --text: #eaf1ff;
+  --muted: #b4c4df;
+  --blue: #91bbff;
+  --active: #2352a4;
+  --code: #080f1e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.7 system-ui, sans-serif; }
+header {
+  background: linear-gradient(115deg, #101b32, #102851);
+  border-bottom: 1px solid #2f4d77;
+  padding: 48px 24px;
+}
+header div, main { max-width: 1080px; margin: auto; }
+header p { margin: 12px 0 0; color: #c2d6f7; }
+h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.2; margin: 0; }
+main { padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+section { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+h2 { margin: 0 0 12px; }
+a, summary { color: var(--blue); }
+a:hover, summary:hover { color: #bfd8ff; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+button {
+  cursor: pointer;
+  border: 1px solid #5775a0;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+button:hover { background: #20375a; }
+button[aria-pressed=true] { background: var(--active); color: #fff; border-color: #80adfb; }
+pre {
+  color: #c9ddff;
+  background: var(--code);
+  border: 1px solid #2e4569;
+  padding: 18px;
+  border-radius: 10px;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#tip { color: var(--muted); }
+details { border-top: 1px solid var(--border); padding-top: 12px; }
+summary { cursor: pointer; }
+#brief { margin-top: 14px; }
+#brief h3, #brief h4 { margin: 18px 0 6px; }
+#brief li { margin: .5em 0; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+caption { text-align: left; padding: .4rem 0; font-weight: 600; }
+th, td { border: 1px solid var(--border); padding: .5rem; text-align: left; vertical-align: top; }
+thead, tfoot { background: var(--raised); }
+th[scope=row] { min-width: 5em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 780px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) {
+  header { padding: 36px 16px; }
+  main { padding: 16px; }
+  section { padding: 16px; }
+}
 </style></head>
 <body><header><div><h1>高级程序设计结课作业</h1><p>给校园无线网络做一次体检</p></div></header>
 <main><section><h2>结课任务</h2><p>选一个你想解释的无线连接问题。先写下你的预期，再比较两组实测或模拟数据，用 Python 给出证据和排查建议。</p>
