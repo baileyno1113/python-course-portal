@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校园无线网络体检 · Python 结课作业</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf1f5;color:#15313e;font:16px/1.7 system-ui,sans-serif}header{background:#103441;color:#fff;padding:48px 24px}header div,main{max-width:1080px;margin:auto}header p{color:#a6e9d4}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.2;margin:0}main{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}section{background:white;border:1px solid #d0e0e7;border-radius:16px;padding:24px}h2{margin:0 0 12px}a{color:#006958}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}button{cursor:pointer;border:1px solid #89a7b2;background:white;color:#15313e;font:inherit;padding:5px 10px;border-radius:7px}button[aria-pressed=true]{background:#006958;color:white;border-color:#006958}pre{color:#e2ffee;background:#112934;padding:18px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.6}summary{cursor:pointer;color:#006958}#brief{white-space:pre-wrap}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #167ddb;outline-offset:3px}@media(max-width:780px){main{grid-template-columns:1fr}}
+</style></head>
+<body><header><div><p>通信工程 · Python 程序设计</p><h1>给校园无线网络做一次体检</h1></div></header>
+<main><section><h2>结课任务</h2><p>选一个你想解释的无线连接问题。先写下你的预期，再比较两组实测或模拟数据，用 Python 给出证据和排查建议。</p>
+<ol><li>定一个可检验的问题，例如比较宿舍门开关时的信号与丢包。</li><li>选两个能回答问题的指标，用 CSV 保存数据，并用 Python 清洗和汇总。</li><li>改变一个条件做对照，说明结论是否改变，并记录至少三个测试。</li></ol>
+<p><a href="assignment.md" download>下载任务书与评分标准</a> · <a href="sample.csv" download>下载样例 CSV</a></p>
+<details><summary>在线查看完整任务书</summary><div id="brief">正在加载任务书…</div></details>
+<p>截止时间和提交方式以任课教师通知为准。</p></section>
+<section><h2>Python 示例</h2><p>切换示例，看看如何读取、清洗和比较数据。</p>
+<nav aria-label="选择代码示例"><button type="button" aria-pressed="true" data-example="read">读取 CSV</button><button type="button" aria-pressed="false" data-example="clean">处理异常值</button><button type="button" aria-pressed="false" data-example="compare">比较两组数据</button></nav>
+<pre tabindex="0"><code id="code"></code></pre><p id="tip" role="status"></p></section></main>
+<script>
+const examples = {
+ read: ['import csv\n\nwith open("sample.csv", encoding="utf-8-sig", newline="") as file:\n    for row in csv.DictReader(file):\n        print(row["station"], row["rssi_dbm"])','保存到和 sample.csv 相同的目录，再用 Python 运行。'],
+ clean: ['def read_rssi(value):\n    try:\n        rssi = float(value)\n    except (TypeError, ValueError):\n        return None\n    if -150 <= rssi <= 0:\n        return rssi\n    return None\n\nprint(read_rssi("-82"))\nprint(read_rssi("nan"))','想一想：遇到无效数据时，你会如何记录它？'],
+ compare: ['from statistics import mean\n\nobservations = {\n    "门开": [-71, -74, -73],\n    "门关": [-78, -82, -80],\n}\nfor condition, samples in observations.items():\n    print(condition, round(mean(samples), 1), "dBm")','这些是模拟数据。你可以换成自己的观测值，再比较结果。']
+};
+const buttons = document.querySelectorAll("[data-example]");
+function selectExample(button) {
+  const [code, tip] = examples[button.dataset.example];
+  document.querySelector("#code").textContent = code;
+  document.querySelector("#tip").textContent = tip;
+  buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+}
+buttons.forEach(button => button.addEventListener("click", () => selectExample(button)));
+selectExample(buttons[0]);
+fetch("assignment.md").then(response => {
+  if (!response.ok) throw new Error();
+  return response.text();
+}).then(brief => document.querySelector("#brief").textContent = brief)
+  .catch(() => document.querySelector("#brief").textContent = "请用上方链接下载完整任务书。");
+</script></body></html>
